@@ -1,9 +1,18 @@
-# General Copilot instructions
+# Copilot instructions
 
-- Inspect relevant source, configuration, documentation, and tests before making changes. Derive the project stack and conventions from the repository rather than assuming them.
-- Make the smallest change that fully addresses the request, and preserve existing behavior and established patterns.
-- Use the repository's existing tools and commands. Run focused tests or checks for changed behavior, and clearly report checks that could not be run.
-- Keep changes type-safe and handle errors explicitly. Validate inputs and avoid silent fallbacks.
-- Do not add dependencies, change generated files, or modify unrelated code unless the task requires it.
-- Never expose credentials, tokens, or other secrets in code, logs, tests, or documentation.
-- If a missing requirement materially affects behavior or architecture, ask before choosing an approach.
+## Project context
+
+This is a GitHub Skills exercise for getting started with GitHub Copilot. Lesson steps are under `.github/steps/` and GitHub Actions workflows use `skills/exercise-toolkit`. The example application is a FastAPI activity-signup API in `src/app.py`, with static frontend assets under `src/static/`; `quickstarts/` contains an API interactions notebook. The sample API stores activity and participant data in memory.
+
+## Setup and validation
+
+Install the app dependencies with `python -m pip install -r requirements.txt`, then run from the repository root with `python -m uvicorn src.app:app --reload`. Inspect the API at `http://localhost:8000/docs`; manually verify `GET /activities` and `POST /activities/{activity_name}/signup` as needed.
+
+There is no automated test suite or test command configured. `pytest.ini` only adds the repository root to Python's import path; do not imply that pytest tests exist or are configured.
+
+## Working guidance
+
+- Keep the lesson steps and exercise-toolkit workflow integration intact unless the task is specifically about the exercise.
+- Preserve the sample app's FastAPI structure and in-memory data model unless requirements call for a deliberate change.
+- Make focused changes and report manual/API checks separately from automated tests.
+- Never expose credentials or other secrets.
